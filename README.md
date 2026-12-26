@@ -1,2 +1,1 @@
-# hub-2026
-Private encrypted static app
+Private encrypted static app.
