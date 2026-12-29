@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181920'/%3E%3Cpath d='M11 14v-2a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h1zm2 0h6v-2a3 3 0 0 0-6 0v2z' fill='%23ea7b2a'/%3E%3C/svg%3E" />
     <title>Закрытый доступ</title>
     <style id="lock-style">
@@ -203,7 +205,7 @@
         var enc = new TextEncoder();
         var dec = new TextDecoder("utf-8");
 
-        var payloadPromise = fetch("./payload.bin", { cache: "no-store" }).then(function (res) {
+        var payloadPromise = fetch("./payload.bin?v=20261229v3", { cache: "no-store" }).then(function (res) {
           if (!res.ok) throw new Error("network_" + res.status);
           return res.arrayBuffer();
         });
@@ -247,7 +249,7 @@
             try {
               buf = await payloadPromise;
             } catch (_) {
-              payloadPromise = fetch("./payload.bin", { cache: "no-store" }).then(function (res) {
+              payloadPromise = fetch("./payload.bin?v=20261229v3", { cache: "no-store" }).then(function (res) {
                 if (!res.ok) throw new Error("network_" + res.status);
                 return res.arrayBuffer();
               });
