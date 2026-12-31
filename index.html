@@ -205,7 +205,7 @@
         var enc = new TextEncoder();
         var dec = new TextDecoder("utf-8");
 
-        var payloadPromise = fetch("./payload.bin?v=20261229v3", { cache: "no-store" }).then(function (res) {
+        var payloadPromise = fetch("./payload.bin?v=20261231v4", { cache: "no-store" }).then(function (res) {
           if (!res.ok) throw new Error("network_" + res.status);
           return res.arrayBuffer();
         });
@@ -249,7 +249,7 @@
             try {
               buf = await payloadPromise;
             } catch (_) {
-              payloadPromise = fetch("./payload.bin?v=20261229v3", { cache: "no-store" }).then(function (res) {
+              payloadPromise = fetch("./payload.bin?v=20261231v4", { cache: "no-store" }).then(function (res) {
                 if (!res.ok) throw new Error("network_" + res.status);
                 return res.arrayBuffer();
               });
